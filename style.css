@@ -89,7 +89,8 @@ html:has(.hero) {
 }
 
 .hero section {
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100lvh;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   max-width: 50rem;

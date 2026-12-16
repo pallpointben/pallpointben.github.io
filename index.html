@@ -65,13 +65,14 @@
 
   <script>
     const root = document.documentElement;
-    const update = () => root.style.setProperty("--p", Math.min(2, scrollY / innerHeight).toFixed(4));
+    const sections = document.querySelectorAll(".hero section");
+    const sectionHeight = () => sections[1].offsetTop;
+    const update = () => root.style.setProperty("--p", Math.min(sections.length - 1, scrollY / sectionHeight()).toFixed(4));
     addEventListener("scroll", update, { passive: true });
     addEventListener("resize", update);
     update();
 
     // One section per wheel/trackpad gesture; momentum events from the same gesture are ignored.
-    const sections = document.querySelectorAll(".hero section");
     const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lastWheel = 0, travel = 0, moved = false;
     addEventListener("wheel", (e) => {
@@ -83,7 +84,7 @@
       travel += e.deltaY;
       if (Math.abs(travel) < 25) return;
       moved = true;
-      const current = Math.round(scrollY / innerHeight);
+      const current = Math.round(scrollY / sectionHeight());
       const next = Math.max(0, Math.min(sections.length - 1, current + Math.sign(travel)));
       scrollTo({ top: sections[next].offsetTop, behavior: smooth ? "smooth" : "auto" });
     }, { passive: false });
