@@ -1,163 +1,92 @@
-<!DOCTYPE HTML>
-<!--Personal portfolio by Ben Pall, c. 2015-2016-->
-<html>
-	<head>
-    	<meta charset="utf-8" />
-    	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    	<meta name="google-site-verification" content="C6r6fIKaUsrUgBHgo5C0tNbY75r5k7tqH8k6vrQA6oI" />
-    	<meta property="og:image" content="http://www.pallpointben.com/BenPall2.png" />
-    	<link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
-    	<title>Ben Pall</title>
-    	<script src="circle-animation.js"></script>
-    	<script src="navigation.js"></script>
-    	<link rel="stylesheet" type="text/css" href="css/portfolio-style.css">
-    	<script src="https://code.jquery.com/jquery-latest.js"></script>
-    	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
-    	<link rel="stylesheet" type="text/css" href="http://fonts.googleapis.com/css?family=Dosis">
-    	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.3.2/css/simple-line-icons.css">
-    	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
-	</head>
-	<body onload="init()">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>you may find yourself in another part of the world</title>
+  <meta name="description" content="Senior software engineer at MongoDB and occasional New York Times crossword constructor.">
+  <meta name="google-site-verification" content="C6r6fIKaUsrUgBHgo5C0tNbY75r5k7tqH8k6vrQA6oI">
+  <meta property="og:title" content="Ben Pall">
+  <meta property="og:url" content="https://pallpointben.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://pallpointben.com/me-1000.jpg">
+  <link rel="canonical" href="https://pallpointben.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="hero">
+  <img class="backdrop" src="me-2000.jpg" srcset="me-1000.jpg 1000w, me-2000.jpg 2000w" sizes="100vw" alt="Ben standing on a rocky shoreline in a blue suit, with water and snow-capped mountains behind him.">
 
-		<div id="heading-cont-cont">
-			<div id="heading-container">
-				<div id="animation-container">
-					<div class="big name"> Ben </div>
-					<canvas width="800" height="675" id="circle-animation" onmouseover="run()" onmouseleave="stop()" onclick="enter()"></canvas>
-					<div class="big name"> Pall </div>
-				</div>
-			</div>
-		</div>
+  <main>
+    <section class="intro">
+      <h1>I'm Ben Pall</h1>
+      <p>I'm a senior software engineer who's always thinking about the bigger picture. I'm also an occasional <a href="https://www.xwordinfo.com/Thumbs/?author=Ben+Pall">New York Times crossword constructor</a>.</p>
+      <a class="more-link" href="#more" aria-label="More about me">↓</a>
+    </section>
 
-		<div id="menu" class="medium heading">
-			<ul>
-				<li class="heading" id="bio-heading" onclick="navigate('#bio')">Bio</li> 	<span class="heading">&#9679;</span>
-				<li class="heading" id="web-heading" onclick="navigate('#web')">Web and Software Development</li> <span class="heading">&#9679;</span>
-				<li class="heading" id="ux-heading" onclick="navigate('#ux')">Human-Computer Interaction</li> <span class="heading">&#9679;</span>
-				<li class="heading" id="games-heading" onclick="navigate('#games')">Games and Puzzles</li> <span class="heading">&#9679;</span>
-				<li><a class="heading" id="resume-heading" href="Ben_Pall_Resume.pdf">Resume</a></li> <span class="heading"><!--&#9679;</span>
-				<li class="heading" id="contact-heading" onclick="navigate('#contact')">Contact</li>-->
-			</ul>
-		</div>
+    <section class="more" id="more">
+      <h2>Well, how did I get here?</h2>
+      <p>Right now I'm building stuff for <a href="https://www.mongodb.com/">MongoDB</a> users on the growth team. Before that I worked on subscriptions at Amazon Music, and before that I worked on a few startups. I'm a proud Tufts alum and I also spent some time in the Language Technologies Institute at Carnegie Mellon.</p>
+    </section>
 
-		<div id="content-container">
-			<div class="name hidden-content" id="bio">
-				<h1>About Me</h1>
-				<div class="odd project">
-					<div class="image"><img src="BenPall2.png" id="me" alt="Me at the Western Wall."></div><br/>
-					<div class="blurb"><p>My name is Ben Pall. I am a fourth-year undergraduate student at Tufts University studying Engineering Psychology and Computer Science. I have a passion for making ideas understandable through technology, and making technology understandable through ideas. I enjoy classic rock, stand-up comedy, New York City, and spicy food. I also hold the record for youngest modern New York Times crossword writer.</p></div>
-				</div>
-			</div>
-			<div class="hidden-content" id="web">
-				<h1>Web and Software Development</h1>
-				<p align="center"><span class="reflective">I have nurtured a passion for software since I began using my first computer. At Tufts, I have taken several computer science courses, including <strong>Data Structures</strong> and <strong>Algorithms</strong>, that I have used to solve problems with software. Here are some recent courses I have taken and projects I have worked on.</span></p><br/>
+    <section class="contact">
+      <h2>Same as it ever was</h2>
+      <p>Feel free to contact me to discuss tech, puzzles and games, politics, or food, or for opportunities that are truly once in a lifetime. I also accept crossword commissions upon request.</p>
+    </section>
+  </main>
 
-				<div class="first odd project">
-					<h2>Web Development Class - Tufts University</h2><br/>
-					<div class="imgcont"><a href="https://github.com/pallpointben/comp20-bpall"><img src="sketch.jpg" id="sketch" class="itemimg"/></a></div>
-					<p><div class="blurb">
-						In the Fall of 2015, I took a web development course at Tufts. I built several small- to medium-sized projects using <strong>HTML, CSS, JavaScript, JQuery, node.js + express,</strong> and other web development tools. I included a Google Maps-based chat service and a music mashup creation tool as some of my largest undertakings. Check out <a href="https://github.com/pallpointben/comp20-bpall">my GitHub repository from this class</a> to learn more about what I discovered and built.
-					</div></p>
-				</div>
-				<div class="even project">
-					<h2>MapChat</h2><br/>
-					<div class="imgcont"><a href="http://pallpointben.github.io/comp20-bpall/mapchat/index.html"><img src="mapchat.png" id="mapchat" class="itemimg center"/></a></div>
-					<p><div class="blurb">
-						<a href="http://pallpointben.github.io/comp20-bpall/mapchat/index.html">MapChat</a> is a map-based checkin service I built using node.js + express and the Google Maps API. Visitors who opt to give the service their location will be added to the interactive map with a message.
-					</div></p>
-				</div>
-				<div class="odd project">
-					<h2>More</h2><br/>
-					<p><div class="imgcont"><img src="pocketwatch.jpg" id="watch" class="itemimg"/></div>
-					<div class="blurb">
-						More coming soon.
-					</div></p>
-				</div>
-			</div>
-			<div class="hidden-content" id="ux">
-				<h1>Human-Computer Interaction</h1>
-				<p align="center"><span class="reflective">I am fascinated with the idea of reducing the communication gap between the creative human mind and the powerful computer processor. Below you'll find some of my efforts to make computers intuitive to humans.</span></p><br/>
+  <ul class="social">
+    <li>
+      <a href="https://www.linkedin.com/in/ben-pall" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="3.5" height="11.5"/><circle cx="5.25" cy="5.25" r="2"/><path d="M10 9h3.4v1.6c.5-.9 1.7-1.85 3.5-1.85 3.6 0 4.1 2.3 4.1 5.3v6.45h-3.5v-5.6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.7H10Z"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://github.com/pallpointben" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://bsky.app/profile/pallpointben.com" aria-label="Bluesky">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://x.com/pallpointben" aria-label="X (Twitter)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://learnedleague.com/profiles.php?85150" aria-label="LearnedLeague">
+        <img src="learnedleague.png" alt="">
+      </a>
+    </li>
+  </ul>
 
-				<div class="first odd project">
-					<h2>Yeti</h2><br/>
-					<p><div class="pdfcont">
-					<div class="blurb">
-						I worked with a team of students as User Experience Coordinator to reimagine Yeti, an app that helps users find entertainment near them on short notice. In this role, I was in charge of designing the app's user interface. I produced interactive PDF prototypes of some interface designs for user testing. (Here, you'll find one of the prototypes I created. It will work in your browser except on some mobile devices.) I also guided my team through the user testing process; I created a survey form for team members to walk through with test subjects.
-					</div></p>
-					<iframe src="yeti-prototype.pdf#scrollbar=0" style="width: 325px; height: 600px; overflow: hidden;" scrolling="no"></div>
-			        <p>Your web browser doesn't support iframes.</p>
-			   		</iframe></div>
-				</div>
-				<div class="odd project">
-					<h2>More</h2><br/>
-					<p><div class="imgcont"><img src="pocketwatch.jpg" id="watch" class="itemimg"/></div>
-					<div class="blurb">
-						More coming soon.
-					</div></p>
-				</div>
-			</div>
-			<div class="hidden-content" id="games">
-				<h1>Game and Puzzle Design</h1>
-				<p align="center"><span class="reflective">I enjoy playing games for the competitive mindset and solving puzzles for the mental exercise. Below, I have listed some of my contributions to the world of games and puzzles.</span></p><br/>
-				<div class="first odd project">
-					<h2>Crossword Puzzle Design</h2><br/>
+  <script>
+    const root = document.documentElement;
+    const update = () => root.style.setProperty("--p", Math.min(2, scrollY / innerHeight).toFixed(4));
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
 
-					<div class="imgcont"><a href="http://www.xwordinfo.com/Thumbs?author=Ben+Pall"><img src="crossword.png" id="crossword" class="itemimg center"/></a></div>
-					<p><div class="blurb">
-						I have written and designed crossword puzzles for eight years. My puzzles have been featured in major publications such as <a href="http://www.xwordinfo.com/Thumbs?author=Ben+Pall">The New York Times</a> and <a href="http://www.buzzfeed.com/calebmadison/if-want-to-get-hazed-by-famous-figure-puzzles">BuzzFeed</a>. I also write custom crosswords for clients' special occasions and speak to audiences about crossword construction. Please <a href="mailto:pallpointben@gmail.com">email me</a> if you are interested in my crossword services.
-					</div></p>
-				</div>
-				<div class="even project">
-					<h2>More</h2><br/>
-					<p><div class="imgcont"><img src="pocketwatch.jpg" id="watch" class="itemimg"/></div>
-					<div class="blurb">
-						More coming soon.
-					</div></p>
-				</div>
-				</div>
-			</div>
-			<div class="hidden-content" id="contact">
-				<h1>Contact Me</h1>
-				<div class="first odd project">
-					<p><h2>Email</h2>
-					<div class="blurb">pallpointben AT gmail DOT com</p></div>
-
-				</div>
-			</div>
-		</div>
-		
-		<div id="footer">
-			<p><a class="link icon-envelope-letter" href="mailto:pallpointben@gmail.com"></a>&emsp;<a class="link icon-social-linkedin" href="https://www.linkedin.com/in/ben-pall"></a>&emsp;<a class="link icon-social-github" href="https://github.com/pallpointben"></a></p>
-			<!--<p>©2016 Ben Pall</p>-->
-		</div>
-	</body>
+    // One section per wheel/trackpad gesture; momentum events from the same gesture are ignored.
+    const sections = document.querySelectorAll(".hero section");
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lastWheel = 0, travel = 0, moved = false;
+    addEventListener("wheel", (e) => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      if (e.timeStamp - lastWheel > 200) { travel = 0; moved = false; }
+      lastWheel = e.timeStamp;
+      if (moved) return;
+      travel += e.deltaY;
+      if (Math.abs(travel) < 25) return;
+      moved = true;
+      const current = Math.round(scrollY / innerHeight);
+      const next = Math.max(0, Math.min(sections.length - 1, current + Math.sign(travel)));
+      scrollTo({ top: sections[next].offsetTop, behavior: smooth ? "smooth" : "auto" });
+    }, { passive: false });
+  </script>
+</body>
 </html>
-
-
-					
-				<!-- Skills section of hidden-content 's - removed
-
-				<h1>Web and Software Development</h1>
-				<div class="skills ui-grid-a">
-					<div class="list ui-block-a">
-						<h2>Skills</h2>
-						<p class="center">
-							<ul>
-								<li>HTML5/CSS3/JavaScript</li>
-								<li>Node.js + Express</li>
-							</ul>
-						</p>
-					</div>
-					<div class="list ui-block-b">
-						<h2>Skills</h2>
-						<p class="center">
-							<ul>
-								<li>HTML5/CSS3/JavaScript</li>
-								<li>Node.js + Express</li>
-								<li>C++</li>
-							</ul>
-						</p>
-					</div>
-				</div>
-
-				-->

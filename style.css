@@ -1,0 +1,197 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbfbf9;
+  --fg: #1c1c1a;
+  --accent: #2456d6;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --fg: #ececea;
+    --accent: #8aa8ff;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1.0625rem/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+h1 {
+  font-weight: 300;
+  line-height: 1.05;
+  margin: 0 0 1rem;
+}
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--accent); }
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Homepage: full-screen photo with text in the sky */
+
+.hero {
+  --photo-top: 24vh;
+  min-height: 100svh;
+  background: linear-gradient(#4a82d4, #75aaea var(--photo-top)) fixed;
+  color: #fff;
+}
+
+html:has(.hero) {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+.backdrop {
+  position: fixed;
+  top: var(--photo-top);
+  left: -6vw;
+  width: 112vw;
+  height: calc(100% - var(--photo-top));
+  transform: scale(calc(1 - var(--p, 0) * 0.05));
+  transform-origin: 50% 100%;
+  will-change: transform;
+  object-fit: cover;
+  object-position: 60% var(--photo-y, 0%);
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--fade, 12%));
+  mask-image: linear-gradient(transparent, #000 var(--fade, 12%));
+}
+
+@media (min-aspect-ratio: 4/3) {
+  .hero { --photo-top: 12vh; --photo-y: 27%; --fade: 25%; }
+}
+
+.hero main {
+  max-width: none;
+  padding: 0;
+}
+
+.hero section {
+  min-height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 6vh, 4rem) 1.5rem 0;
+  text-align: center;
+  text-shadow: 0 1px 12px rgb(0 20 60 / 0.35);
+}
+
+.intro { opacity: calc(1 - var(--p, 0) * 1.8); }
+
+.more {
+  opacity: min(calc(var(--p, 0) * 2 - 0.9), calc((2 - var(--p, 0)) * 2 - 0.9));
+}
+
+.contact { opacity: calc((var(--p, 0) - 1) * 2 - 0.9); }
+
+.hero h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 300;
+  margin: 0 0 0.75rem;
+}
+
+.more-link {
+  display: inline-block;
+  color: #fff;
+  font-size: 1.5rem;
+  text-decoration: none;
+  opacity: 0;
+  animation: appear 0.8s ease 3s forwards, nudge 2s ease-in-out 3.8s infinite;
+}
+
+.intro h1,
+.intro p {
+  opacity: 0;
+  animation: appear 1s ease 1s forwards;
+}
+
+.intro p { animation-delay: 1.3s; }
+
+@keyframes appear {
+  to { opacity: 1; }
+}
+
+@keyframes nudge {
+  50% { transform: translateY(0.3rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.hero) { scroll-behavior: auto; }
+  .backdrop { transform: none; }
+  .more-link { animation: appear 0.8s ease 3s forwards; }
+}
+
+.hero h1 {
+  font-size: clamp(2.75rem, 9vw, 5.5rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.75rem;
+}
+
+.hero p {
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.35;
+  margin-bottom: 1.25rem;
+}
+
+.hero p a {
+  color: #fff;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.hero p a:hover { text-decoration-thickness: 2px; }
+
+.social {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  transition: transform 0.15s;
+}
+
+.social a:hover { transform: scale(1.08); }
+
+.social svg,
+.social img {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
