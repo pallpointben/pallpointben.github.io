@@ -72,21 +72,31 @@
     addEventListener("resize", update);
     update();
 
-    // One section per wheel/trackpad gesture; momentum events from the same gesture are ignored.
+    // One section per wheel/trackpad gesture. Trackpad momentum events shrink steadily,
+    // so a jump in size after they start decaying means a new swipe.
     const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let lastWheel = 0, travel = 0, moved = false;
+    let lastWheel = 0, travel = 0, moved = false, peak = 0, floor = Infinity;
+    let target = 0, movedAt = -Infinity;
     addEventListener("wheel", (e) => {
       if (e.ctrlKey) return;
       e.preventDefault();
-      if (e.timeStamp - lastWheel > 200) { travel = 0; moved = false; }
+      const size = Math.abs(e.deltaY);
+      const decaying = moved && floor < peak * 0.6;
+      if (e.timeStamp - lastWheel > 200 || (decaying && size > Math.max(floor * 2, floor + 6))) {
+        travel = 0; moved = false; peak = 0; floor = Infinity;
+      }
       lastWheel = e.timeStamp;
-      if (moved) return;
+      if (moved) {
+        if (size >= peak) { peak = size; floor = size; } else floor = Math.min(floor, size);
+        return;
+      }
       travel += e.deltaY;
       if (Math.abs(travel) < 25) return;
-      moved = true;
-      const current = Math.round(scrollY / sectionHeight());
-      const next = Math.max(0, Math.min(sections.length - 1, current + Math.sign(travel)));
-      scrollTo({ top: sections[next].offsetTop, behavior: smooth ? "smooth" : "auto" });
+      moved = true; peak = size; floor = size;
+      const current = e.timeStamp - movedAt < 900 ? target : Math.round(scrollY / sectionHeight());
+      target = Math.max(0, Math.min(sections.length - 1, current + Math.sign(travel)));
+      movedAt = e.timeStamp;
+      scrollTo({ top: sections[target].offsetTop, behavior: smooth ? "smooth" : "auto" });
     }, { passive: false });
   </script>
 </body>
